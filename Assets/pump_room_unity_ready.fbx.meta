@@ -3,7 +3,87 @@ guid: ea70009bd06d9424490b8e22d395dfc5
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: black.002
+    second: {fileID: 2100000, guid: dd66bb6845108d24fbbb16791423d77b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: cabinet.002
+    second: {fileID: 2100000, guid: 35ce83aeb6c32b747a9dd909ec5d44e2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: concrete.002
+    second: {fileID: 2100000, guid: f5b45c0c482c90743bab83750856cba0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: dark.002
+    second: {fileID: 2100000, guid: 96bbffe164fa2a04f95681d957b178fc, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: door.002
+    second: {fileID: 2100000, guid: f368e4666cc38924891d93ba41b7ae65, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: floor.002
+    second: {fileID: 2100000, guid: b4332a264926d814f9a761e2aba5fdde, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: glass.002
+    second: {fileID: 2100000, guid: 4a1ce133c5f2e35438916f4b54d5e61d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: light.002
+    second: {fileID: 2100000, guid: d37d062a34240404fa452803d9b4c88c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: motor.002
+    second: {fileID: 2100000, guid: 4af36047dc063ea4bb62835de0834178, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: orange.002
+    second: {fileID: 2100000, guid: baa75cc7f5eeafe4c8942d9411b1bc1f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: pipeblue.002
+    second: {fileID: 2100000, guid: 5cd9db1b3f5744043b41cd2acd2f3d06, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: pipegreen.002
+    second: {fileID: 2100000, guid: 0061d48917809544cb477845c21a3192, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: red.002
+    second: {fileID: 2100000, guid: 5c5da7c130f1527499bc6dee02e8a444, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: steel.002
+    second: {fileID: 2100000, guid: 5aa1ead9932ad614dbb8b2f2d3905c0c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: white.002
+    second: {fileID: 2100000, guid: c971d209ab1470c4e985e2cdf47ed429, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: yellow.002
+    second: {fileID: 2100000, guid: 747bf670b0c6ac04db283e3c0eb99efc, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

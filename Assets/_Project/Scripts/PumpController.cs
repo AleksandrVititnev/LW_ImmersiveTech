@@ -1,4 +1,4 @@
-
+using TMPro;
 using UnityEngine;
 
 public class PumpController : MonoBehaviour
@@ -9,6 +9,11 @@ public class PumpController : MonoBehaviour
     public Color runningColor = Color.green;
     public Color stoppedColor = Color.red;
     public Color resetColor = Color.yellow;
+
+    [SerializeField] private TMP_Text statusText;
+
+    [Header("Pump Audio")]
+    [SerializeField] private AudioSource pumpAudioSource;
 
     private Material indicatorMaterial;
 
@@ -33,6 +38,12 @@ public class PumpController : MonoBehaviour
     {
         state = PumpState.Running;
         UpdateIndicator();
+
+        if (pumpAudioSource != null && !pumpAudioSource.isPlaying)
+        {
+            pumpAudioSource.Play();
+        }
+
         Debug.Log(pumpName + ": запущен");
     }
 
@@ -40,6 +51,12 @@ public class PumpController : MonoBehaviour
     {
         state = PumpState.Stopped;
         UpdateIndicator();
+
+        if (pumpAudioSource != null)
+        {
+            pumpAudioSource.Stop();
+        }
+
         Debug.Log(pumpName + ": остановлен");
     }
 
@@ -47,20 +64,48 @@ public class PumpController : MonoBehaviour
     {
         state = PumpState.Reset;
         UpdateIndicator();
+
+        if (pumpAudioSource != null)
+        {
+            pumpAudioSource.Stop();
+        }
+
         Debug.Log(pumpName + ": состояние сброшено");
     }
 
     private void UpdateIndicator()
     {
-        if (indicatorMaterial == null) return;
-
-        Color color = state switch
+        if (indicatorMaterial != null)
         {
-            PumpState.Running => runningColor,
-            PumpState.Stopped => stoppedColor,
-            _ => resetColor
-        };
+            Color color = state switch
+            {
+                PumpState.Running => runningColor,
+                PumpState.Stopped => stoppedColor,
+                _ => resetColor
+            };
 
-        indicatorMaterial.color = color;
+            indicatorMaterial.color = color;
+        }
+
+        if (statusText != null)
+        {
+            switch (state)
+            {
+                case PumpState.Running:
+                    statusText.text = "● РАБОТАЕТ";
+                    statusText.color = runningColor;
+                    break;
+
+                case PumpState.Stopped:
+                    statusText.text = "● ОСТАНОВЛЕН";
+                    statusText.color = stoppedColor;
+                    break;
+
+                case PumpState.Reset:
+                    statusText.text = "● ОЖИДАНИЕ";
+                    statusText.color = resetColor;
+                    break;
+            }
+        }
     }
 }

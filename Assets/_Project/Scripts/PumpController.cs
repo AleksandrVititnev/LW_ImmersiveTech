@@ -6,6 +6,10 @@ public class PumpController : MonoBehaviour
     public string pumpName = "Насос №1";
     public Renderer statusIndicator;
 
+    public event System.Action<PumpController> OnStateChanged;
+
+    public PumpState CurrentState => state;
+
     public Color runningColor = Color.green;
     public Color stoppedColor = Color.red;
     public Color resetColor = Color.yellow;
@@ -17,7 +21,7 @@ public class PumpController : MonoBehaviour
 
     private Material indicatorMaterial;
 
-    private enum PumpState
+    public enum PumpState
     {
         Stopped,
         Running,
@@ -45,6 +49,8 @@ public class PumpController : MonoBehaviour
         }
 
         Debug.Log(pumpName + ": запущен");
+
+        OnStateChanged?.Invoke(this);
     }
 
     public void StopPump()
@@ -58,6 +64,8 @@ public class PumpController : MonoBehaviour
         }
 
         Debug.Log(pumpName + ": остановлен");
+
+        OnStateChanged?.Invoke(this);
     }
 
     public void ResetPump()
@@ -71,6 +79,8 @@ public class PumpController : MonoBehaviour
         }
 
         Debug.Log(pumpName + ": состояние сброшено");
+
+        OnStateChanged?.Invoke(this);
     }
 
     private void UpdateIndicator()
